@@ -141,7 +141,7 @@
 </header>
 
 <div class="stats th-only">
-  <div class="stat"><div class="k">งบรวม 2 คน</div><div class="v">฿156,427</div></div>
+  <div class="stat"><div class="k">งบรวม 2 คน</div><div class="v">฿176,755</div></div>
   <div class="stat"><div class="k">จ่ายแล้ว</div><div class="v">฿80,276</div></div>
   <div class="stat"><div class="k">JR Pass</div><div class="v">20–22 ธ.ค.</div></div>
 </div>
@@ -306,6 +306,11 @@ const P = {
   oishi:["Oishi Park","Oishi Park","大石公園","Oishi Park Kawaguchiko"],
   ropeway:["Mt. Fuji Panoramic Ropeway","Mt. Fuji Panoramic Ropeway","富士山パノラマロープウェイ","Mt. Fuji Panoramic Ropeway"],
   donkiShinjuku:["Don Quijote Shinjuku Kabukicho","Don Quijote Shinjuku Kabukicho","ドン・キホーテ 新宿歌舞伎町店","Don Quijote Shinjuku Kabukicho"],
+  shoesUeno:["ร้านรองเท้า ABC-MART Ueno","ABC-MART Ueno","ABC-MART 上野","ABC-MART Ueno"],
+  uniqloUeno:["Uniqlo แถว Ueno/Okachimachi","UNIQLO Ueno/Okachimachi","ユニクロ 上野・御徒町","UNIQLO Okachimachi Ueno"],
+  bukotsu:["Menya Musashi Bukotsu (ราเมงข้างโรงแรม)","Menya Musashi Bukotsu","麺屋武蔵 武骨","Menya Musashi Bukotsu Ueno"],
+  yozando:["Yakiniku Yozando (ยากินิกุ)","Yakiniku Yozando Ueno","焼肉 陽山道 上野本店","Yozando Ueno Honten"],
+  numazuko:["Numazuko Kaisho (ซูชิสายพาน)","Numazuko Kaisho Ueno","沼津港 海将 上野1号店","Numazuko Kaisho Ueno"],
   onyasai:["Onyasai Ueno (ชาบู)","Onyasai Ueno (shabu-shabu)","温野菜 上野","Onyasai Ueno"],
   uenoSt:["สถานี Ueno (Shinkansen)","JR Ueno Station (Shinkansen)","JR上野駅（新幹線）","JR Ueno Station"],
   gala:["สถานี GALA Yuzawa","GALA Yuzawa Station","ガーラ湯沢駅","GALA Yuzawa Station"],
@@ -342,26 +347,25 @@ const ASK = {
 
 // rows: [time, th, en, ja, [placeKeys]]
 const DAYS = [
-{id:"d16",d:16,cls:"",lv:1,yen:"¥10,000",
- t:["✈️ ถึงโตเกียว · วันเบาๆ ย่าน Ueno","✈️ Arrive in Tokyo · easy day in Ueno","✈️ 東京到着・上野でのんびり"],
- chips:[["chip","Skyliner"],["chip warn","บินคืน แทบไม่ได้นอน"]],
- stops:["nrtT2","keiseiUeno","hotel","ameyoko","uenoPark","donkiUeno"],
- intro:"บินคืนนอนบนเครื่องได้ราว 4–5 ชม. วันนี้จัดเบาที่สุด เดินแค่รอบโรงแรม และมีเวลางีบ",
- boxes:[["alert","⏰ เช็กเวลาเครื่องลงในตั๋ว","ตารางคิดว่าถึงนาริตะ ~09:00 ถ้าตั๋วระบุ ~10:45 ให้เลื่อนทุกช่วงออกไป ~1.5 ชม. แล้วตัดเดินสวน Ueno ออก"]],
+{id:"d16",d:16,cls:"",lv:1,yen:"¥10,000 + รองเท้า/โค้ท",
+ t:["✈️ ถึงโตเกียวบ่าย · ซื้อรองเท้า+โค้ท · Ueno","✈️ Arrive in the afternoon · buy shoes & coats · Ueno","✈️ 午後東京到着・靴とコート購入・上野"],
+ chips:[["chip","Skyliner"],["chip warn","XJ602 เลื่อนเป็น 05:35"]],
+ stops:["nrtT2","keiseiUeno","hotel","shoesUeno","uniqloUeno","ameyoko","bukotsu"],
+ intro:"XJ602 เลื่อนเป็น 05:35 ถึงนาริตะช่วงบ่าย วันนี้เหลือแค่เช็กอิน ซื้อรองเท้า+โค้ทใส่ทั้งทริป แล้วกินมื้อแรกใกล้โรงแรม",
+ boxes:[["alert","🧥 ซื้อรองเท้า+โค้ทคืนนี้","ร้านแถว Ueno/Okachimachi ส่วนใหญ่ปิด 20:00–21:00 · รองเท้ากันน้ำ พื้นกันลื่น (ใช้ที่ GALA/ฟูจิด้วย) · ครบ ¥5,000/ร้าน ขอ Tax-free · จ่ายด้วย Travel Card เลือกจ่ายเป็นเยน"]],
  rows:[
-  ["15 ธ.ค.","ถึง <b>ดอนเมือง Terminal 1</b> ก่อนบิน 3 ชม. · XJ602<span class='h'>💡 ลงทะเบียน Visit Japan Web เซฟรูป QR ไว้</span>","Check in at Don Mueang T1 (XJ602)","ドンムアン空港T1でチェックイン（XJ602）",[]],
-  ["กลางคืน","✈️ ออกเดินทาง · นอนเลย<span class='h'>💡 ถือโค้ท/Ultra Light Down ขึ้นเครื่องใช้แทนผ้าห่ม</span>","Flight departs · sleep on board","出発・機内で睡眠",[]],
-  ["~09:00","ถึงนาริตะ <b>Terminal 2</b> · ผ่าน ตม. + ศุลกากรด้วย QR · ใส่โค้ทก่อนออกจากอาคาร","Arrive at Narita Terminal 2 · immigration & customs","成田空港第2ターミナル到着・入国審査と税関",[]],
-  ["09:45–10:30","ชั้น B1: แลกตั๋ว Skyliner ที่เคาน์เตอร์ Keisei · รับ JR Pass + ออกตั๋วที่นั่ง Fuji Excursion ที่ตู้/เคาน์เตอร์ JR<span class='h'>💡 เปิด eSIM · เติม Suica ใน Apple Wallet</span>","B1: Skyliner tickets (Keisei) · pick up JR Pass & seat tickets (JR East)","B1：京成カウンターでスカイライナー券・JR東日本でJRパスと指定席券を受取",["nrtT2"]],
-  ["10:40–11:25","🚄 Skyliner → Keisei-Ueno (41 นาที)","Skyliner → Keisei-Ueno (41 min)","スカイライナーで京成上野へ（41分）",["keiseiUeno"]],
-  ["11:30–12:00","เดินไปโรงแรม ฝากกระเป๋า","Walk to hotel, leave luggage","ホテルへ徒歩・荷物を預ける",["hotel"]],
-  ["12:00–13:00","🍣 กลางวันในตลาด Ameyoko","Lunch at Ameyoko","アメ横で昼食",["ameyoko","minatoya"]],
-  ["13:00–14:30","🌳 สวน Ueno · สระ Shinobazu · ศาลเจ้า Toshogu","Ueno Park · Shinobazu Pond · Toshogu Shrine","上野公園・不忍池・上野東照宮",["uenoPark","shinobazu","toshogu"]],
-  ["15:00–17:00","🛏️ เช็กอิน อาบน้ำ <b>งีบ 1.5–2 ชม.</b> · ซักชุดบนเครื่องได้ถ้าไหว","Check in · rest","チェックイン・休憩",["hotel"]],
-  ["17:30–19:30","🍜 มื้อเย็น + Ameyoko ตอนกลางคืน","Dinner · Ameyoko at night","夕食・夜のアメ横",["isomaru","ichiran"]],
-  ["19:30–20:30","🛒 Don Quijote: Kairo 10–15 แผ่น ลิปมัน","Shopping at Don Quijote","ドン・キホーテで買い物",["donkiUeno"]],
-  ["21:00","นอน","Sleep","就寝",["hotel"]]],
- food:[["<b>Minatoya</b> ข้าวหน้าปลาดิบ ~¥500–900 ร้านยืนกิน","minatoya"],["<b>Isomaru Suisan</b> ซีฟู้ดปิ้งเอง ~¥3,000/คน","isomaru"],["<b>Ichiran</b> ราเมงที่นั่งแยกช่อง ใบสั่งภาษาไทย","ichiran"]]},
+  ["02:45","ถึง <b>ดอนเมือง Terminal 1</b> · เช็กอินเคาน์เตอร์ (ปิด 04:35)","Check in at Don Mueang T1 (XJ602)","ドンムアン空港T1でチェックイン（XJ602）",[]],
+  ["05:35","✈️ XJ602 ออกเดินทาง · นอนบนเครื่อง","Flight XJ602 departs · sleep on board","XJ602出発・機内で睡眠",[]],
+  ["~14:00","ถึงนาริตะ <b>Terminal 2</b> · ตม. + ศุลกากรด้วย QR Visit Japan Web","Arrive at Narita T2 · immigration & customs","成田空港第2ターミナル到着・入国審査と税関",[]],
+  ["14:45–15:10","ชั้น B1: ตั๋ว Skyliner · รับ JR Pass + ตั๋วที่นั่ง Fuji Excursion<span class='h'>💡 เปิด eSIM · เติม Suica</span>","B1: Skyliner tickets · pick up JR Pass & seat tickets","B1：スカイライナー券・JRパスと指定席券を受取",["nrtT2"]],
+  ["15:10–15:50","🚄 Skyliner → Keisei-Ueno","Skyliner → Keisei-Ueno","スカイライナーで京成上野へ",["keiseiUeno"]],
+  ["15:50–16:05","ออก <b>正面口 Main Exit</b> เดินลงใต้ไปทาง Okachimachi ~7 นาที","Main Exit → walk south toward Okachimachi (~7 min)","正面口から御徒町方面へ徒歩約7分",["hotel"]],
+  ["16:05–16:45","🛏️ เช็กอิน วางกระเป๋า อาบน้ำ","Check in · freshen up","チェックイン・休憩",["hotel"]],
+  ["17:00–19:00","👟🧥 ซื้อรองเท้า + โค้ทคนละชุด (ABC-MART / Uniqlo / Takeya)","Buy shoes & winter coats","靴と冬用コートを購入",["shoesUeno","uniqloUeno","takeya"]],
+  ["19:00–20:30","🍜 มื้อแรก: ราเมงข้างโรงแรม / ยากินิกุ / Ameyoko","First dinner: ramen / yakiniku / Ameyoko","最初の夕食：ラーメン・焼肉・アメ横",["bukotsu","yozando","ameyoko"]],
+  ["20:30–21:00","🛒 Don Quijote: Kairo ลิปมัน ของใช้","Don Quijote: heat packs & essentials","ドン・キホーテでカイロなど",["donkiUeno"]],
+  ["21:30","นอนเร็ว พรุ่งนี้เที่ยวเต็มวัน","Sleep early","早めに就寝",["hotel"]]],
+ food:[["<b>Menya Musashi Bukotsu</b> ราเมงข้างโรงแรม ~¥1,200–1,500","bukotsu"],["<b>Yakiniku Yozando</b> ยากินิกุ ~¥4,000–6,000/คน","yozando"],["<b>Numazuko Kaisho</b> ซูชิสายพาน ใกล้โรงแรม","numazuko"],["<b>Isomaru Suisan</b> ซีฟู้ดปิ้งเอง ~¥3,000/คน","isomaru"]]},
 
 {id:"d17",d:17,cls:"city",lv:2,yen:"¥21,000",
  t:["⛩️ Asakusa · Skytree · Harajuku · Shibuya Sky","⛩️ Asakusa · Skytree · Harajuku · Shibuya Sky","⛩️ 浅草・スカイツリー・原宿・渋谷スカイ"],
