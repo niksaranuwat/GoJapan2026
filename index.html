@@ -164,9 +164,9 @@
     <tr><td>ประกัน Sompo Standard Plus 2 คน</td><td class="n">฿1,431</td><td><span class="st done">ซื้อแล้ว</span></td></tr>
     <tr><td>JR TOKYO Wide Pass 2 ใบ (eki-net · เริ่มใช้ 20 ธ.ค.)</td><td class="n">~฿6,933</td><td><span class="st done">ซื้อแล้ว</span></td></tr>
     <tr><td>ที่นั่ง Fuji Excursion (20 ธ.ค.)</td><td class="n">รวมใน Pass</td><td><span class="st done">จองแล้ว</span></td></tr>
-    <tr><td>ที่นั่ง Shinkansen GALA (21 ธ.ค.)</td><td class="n">รวมใน Pass</td><td><span class="st soon">21 พ.ย. 08:00</span></td></tr>
-    <tr><td>Shibuya Sky รอบ 16:00 วันที่ 17</td><td class="n">¥5,000</td><td><span class="st soon">พ.ย.</span></td></tr>
-    <tr><td>Blue Bayou (มื้อวันเกิด)</td><td class="n">¥12,000–14,000</td><td><span class="st soon">ล่วงหน้า 1 เดือน</span></td></tr>
+    <tr><td>ที่นั่ง Shinkansen GALA (21 ธ.ค.) · ยังไม่มีหิมะ อาจเปลี่ยนแผน</td><td class="n">รวมใน Pass</td><td><span class="st done">จองแล้ว</span></td></tr>
+    <tr><td>Shibuya Sky · ตัดออก ไปดาดฟ้า Miyashita Park แทน (ฟรี)</td><td class="n">—</td><td><span class="st site">ไม่ไป</span></td></tr>
+    <tr><td>Blue Bayou · ไม่ได้จอง ใช้ร้าน walk-in ในสวนแทน</td><td class="n">—</td><td><span class="st site">ไม่จอง</span></td></tr>
     <tr><td>teamLab Borderless (ถ้าไป)</td><td class="n">¥8,400</td><td><span class="st soon">พ.ย.</span></td></tr>
     <tr><td>Skyliner e-ticket ไป-กลับ</td><td class="n">¥9,000</td><td><span class="st soon">ก่อนบิน</span></td></tr>
     <tr><td>eSIM · Visit Japan Web · แลกเยน · Suica</td><td class="n">—</td><td><span class="st site">ธ.ค.</span></td></tr>
@@ -313,6 +313,13 @@ const P = {
   numazuko:["Numazuko Kaisho (ซูชิสายพาน)","Numazuko Kaisho Ueno","沼津港 海将 上野1号店","Numazuko Kaisho Ueno"],
   artSports:["Art Sports Ueno (รองเท้า)","Art Sports Ueno","アートスポーツ 上野本店","Art Sports Ueno Honten"],
   metroUeno:["ตู้ตั๋ว Metro สาย Ginza (Ueno)","Tokyo Metro Ueno Station (Ginza Line)","東京メトロ 上野駅（銀座線）","Tokyo Metro Ueno Station Ginza Line"],
+  miyashita:["Miyashita Park (ดาดฟ้าฟรี)","MIYASHITA PARK rooftop","ミヤシタパーク屋上","MIYASHITA PARK Shibuya"],
+  queenHearts:["Queen of Hearts Banquet Hall","Queen of Hearts Banquet Hall","クイーン・オブ・ハートのバンケットホール","Queen of Hearts Banquet Hall Tokyo Disneyland"],
+  karuizawa:["สถานี Karuizawa","Karuizawa Station","軽井沢駅","Karuizawa Station"],
+  kzSnow:["Karuizawa Prince Snow Resort","Karuizawa Prince Hotel Ski Resort","軽井沢プリンスホテルスキー場","Karuizawa Prince Hotel Ski Resort"],
+  kzOutlet:["Karuizawa Prince Shopping Plaza (Outlet)","Karuizawa Prince Shopping Plaza","軽井沢・プリンスショッピングプラザ","Karuizawa Prince Shopping Plaza"],
+  atami:["สถานี Atami","Atami Station","熱海駅","Atami Station"],
+  jogasaki:["ชายฝั่ง Jogasaki (สะพานแขวน)","Jogasaki Coast","城ヶ崎海岸","Jogasaki Coast Kadowaki Suspension Bridge"],
   onyasai:["Onyasai Ueno (ชาบู)","Onyasai Ueno (shabu-shabu)","温野菜 上野","Onyasai Ueno"],
   uenoSt:["สถานี Ueno (Shinkansen)","JR Ueno Station (Shinkansen)","JR上野駅（新幹線）","JR Ueno Station"],
   gala:["สถานี GALA Yuzawa","GALA Yuzawa Station","ガーラ湯沢駅","GALA Yuzawa Station"],
@@ -370,11 +377,11 @@ const DAYS = [
  food:[["<b>Menya Musashi Bukotsu</b> ราเมงข้างโรงแรม ~¥1,200–1,500","bukotsu"],["<b>Yakiniku Yozando</b> ยากินิกุ ~¥4,000–6,000/คน","yozando"],["<b>Numazuko Kaisho</b> ซูชิสายพาน ใกล้โรงแรม","numazuko"],["<b>Isomaru Suisan</b> ซีฟู้ดปิ้งเอง ~¥3,000/คน","isomaru"]]},
 
 {id:"d17",d:17,cls:"city",lv:2,yen:"¥21,000",
- t:["⛩️ Asakusa · Skytree · Harajuku · Shibuya Sky","⛩️ Asakusa · Skytree · Harajuku · Shibuya Sky","⛩️ 浅草・スカイツリー・原宿・渋谷スカイ"],
- chips:[["chip warn","Shibuya Sky รอบ 16:00"]],
- stops:["uenoSt","metroUeno","sensoji","sumida","takeshita","shibuyaSky","crossing","artSports","hotel"],
+ t:["⛩️ Asakusa · Skytree · Harajuku · Shibuya","⛩️ Asakusa · Skytree · Harajuku · Shibuya","⛩️ 浅草・スカイツリー・原宿・渋谷"],
+ chips:[["chip","ตั๋ว Subway 24 ชม."]],
+ stops:["uenoSt","metroUeno","sensoji","sumida","takeshita","miyashita","crossing","artSports","hotel"],
  intro:"เช้านี้รับตั๋วก่อน แล้วใช้ตั๋ว Subway 24 ชม. ทั้งวัน เรียงจากตะวันออกไปตะวันตก จบที่ Shibuya แล้วกลับมาซื้อรองเท้าที่ Ueno",
- boxes:[["alert","🎫 ก่อนออกเที่ยว: รับตั๋ว 3 อย่าง","① Suica ใน Apple Wallet (ทำคืนก่อน · Visa ต่างประเทศมักเติมไม่ได้ ใช้ Mastercard/AMEX หรือเติมเงินสดที่ตู้/7-Eleven) ② JR Tokyo Wide Pass + ตั๋ว Fuji Excursion: ตู้ 指定席券売機 ที่มีเครื่องอ่านพาสปอร์ต JR Ueno · ใช้พาสปอร์ตตัวจริง 2 เล่ม + QR/เลขจอง eki-net · พก KTC ③ ตั๋ว Subway 24 ชม.: ตู้ Tokyo Metro สแกน QR Subway (คนละ QR กับ Skyliner · แลกที่ Keisei ไม่ได้)"]],
+ boxes:[["alert","🎫 ก่อนออกเที่ยว: รับตั๋ว 3 อย่าง","① Suica: ซื้อบัตรการ์ดที่ตู้ขายตั๋ว JR (Purchase new Suica · แบบไม่ลงชื่อ · เงินสด ~¥3,000/คน รวมมัดจำ ¥500) · อย่าซื้อ Welcome Suica ② JR Tokyo Wide Pass + ตั๋ว Fuji Excursion: ตู้ 指定席券売機 ที่มีเครื่องอ่านพาสปอร์ต JR Ueno · ใช้พาสปอร์ตตัวจริง 2 เล่ม + QR/เลขจอง eki-net · พก KTC ③ ตั๋ว Subway 24 ชม.: ตู้ Tokyo Metro สแกน QR Subway (คนละ QR กับ Skyliner · แลกที่ Keisei ไม่ได้)"]],
  rows:[
   ["07:15–07:45","🍙 มื้อเช้า konbini ใกล้โรงแรม","Breakfast at a convenience store","コンビニで朝食",[]],
   ["07:50–08:15","🎫 JR Ueno: รับ <b>JR Tokyo Wide Pass</b> + ตั๋วที่นั่ง Fuji Excursion ที่ตู้มีเครื่องอ่านพาสปอร์ต<span class='h'>💡 ตู้ไม่ได้ → JR EAST Travel Service Center</span>","JR Ueno: pick up JR Tokyo Wide Pass & Fuji Excursion seat tickets (passport-reader machine)","JR上野駅：パスポート読取機付き指定席券売機でJR東京ワイドパスと指定席券を受取",["uenoSt"]],
@@ -386,8 +393,8 @@ const DAYS = [
   ["12:30–13:45","🍤 มื้อกลางวัน","Lunch","昼食",["daikokuya"]],
   ["14:00–14:35","🚇 Asakusa → <b>Omotesando</b> สาย Ginza นั่งยาวไม่ต้องเปลี่ยน แล้วเดิน ~10 นาทีไป Takeshita","Asakusa → Omotesando (Ginza Line, no transfer), walk to Takeshita","浅草→表参道（銀座線・乗換なし）→竹下通りへ徒歩",["takeshita"]],
   ["14:45–15:40","🍓 Takeshita Street · เครป Marion","Takeshita Street · crepes","竹下通り・クレープ",["takeshita","marion"]],
-  ["15:40–15:55","🚇 Meiji-jingumae → Shibuya สาย Fukutoshin 1 สถานี (ใช้ตั๋ว 24 ชม.)","Meiji-jingumae → Shibuya (Fukutoshin Line, 1 stop)","明治神宮前→渋谷（副都心線・1駅）",["shibuyaSky"]],
-  ["16:00–17:30","🌇 <b>Shibuya Sky</b> อาทิตย์ตก ~16:30<span class='w'>⚠️ ห้ามพกร่ม ต้องฝากล็อกเกอร์</span>","SHIBUYA SKY (sunset ~16:30)","SHIBUYA SKY（日没 約16:30）",["shibuyaSky"]],
+  ["15:40–15:55","🚇 Meiji-jingumae → Shibuya สาย Fukutoshin 1 สถานี (ใช้ตั๋ว 24 ชม.)","Meiji-jingumae → Shibuya (Fukutoshin Line, 1 stop)","明治神宮前→渋谷（副都心線・1駅）",["miyashita"]],
+  ["16:00–17:30","🌇 ดาดฟ้า <b>Miyashita Park</b> (ฟรี) ดูอาทิตย์ตก ~16:30 · เดินช้อปแถว Shibuya<span class='h'>💡 ไม่ขึ้น Shibuya Sky แล้ว · อยากดูทางม้าลายจากมุมสูง ขึ้นชั้น 2 Starbucks (Tsutaya) หรือทางเชื่อม Shibuya Mark City</span>","MIYASHITA PARK rooftop (free) · sunset ~16:30","ミヤシタパーク屋上（無料）・日没 約16:30",["miyashita"]],
   ["17:40–18:00","🚦 Shibuya Crossing + ฮาจิโกะ","Shibuya Crossing · Hachiko","スクランブル交差点・ハチ公",["crossing"]],
   ["18:00–19:00","🍣 มื้อเย็น (อุโมงค์ไฟ Ao no Dokutsu ถ้ายังไหว)","Dinner (Ao no Dokutsu illumination optional)","夕食（青の洞窟は余裕があれば）",["uobei","aonodokutsu"]],
   ["19:00–19:30","🚇 Shibuya → Ueno-Hirokoji สาย Ginza ตรงไม่ต้องเปลี่ยน (ใช้ตั๋ว 24 ชม.)","Shibuya → Ueno-Hirokoji (Ginza Line, direct)","渋谷→上野広小路（銀座線・直通）",["artSports"]],
@@ -398,8 +405,8 @@ const DAYS = [
 {id:"d18",d:18,cls:"disney",lv:3,yen:"¥58,400",
  t:["🎂 Tokyo Disneyland · วันเกิด","🎂 Tokyo Disneyland · Birthday","🎂 東京ディズニーランド・誕生日"],
  chips:[["chip ok","ตั๋วซื้อแล้ว"],["chip dis","Premier Access"]],
- stops:["maihama","tdl","blueBayou","hotel"],
- bday:["<b>สติกเกอร์วันเกิดฟรี</b> ที่ Main Street House บอก \"Birthday\"","<b>Blue Bayou</b> จองในแอปล่วงหน้า 1 เดือน บอกว่าวันเกิด","ช่วง <b>Christmas Fantasy</b> ต้นคริสต์มาสยักษ์หน้าปราสาท","Popcorn Bucket ~¥3,000 แต่ละซุ้มรสต่างกัน"],
+ stops:["maihama","tdl","queenHearts","hotel"],
+ bday:["<b>สติกเกอร์วันเกิดฟรี</b> ที่ Main Street House บอก \"Birthday\"","ไม่ได้จอง Blue Bayou · มื้อวันเกิดใช้ร้าน walk-in หรือ <b>Mobile Order</b> ในแอป แล้วขอให้พนักงานอวยพรวันเกิดได้","ช่วง <b>Christmas Fantasy</b> ต้นคริสต์มาสยักษ์หน้าปราสาท","Popcorn Bucket ~¥3,000 แต่ละซุ้มรสต่างกัน"],
  rows:[
   ["06:45","ตื่น · มื้อเช้า konbini","Breakfast","朝食",[]],
   ["07:30–08:10","🚃 Ueno → Tokyo → JR Keiyo → Maihama<span class='w'>⚠️ ชานชาลา Keiyo ไกล เดิน ~12 นาที</span>","Ueno → Tokyo → JR Keiyo Line → Maihama","上野→東京→JR京葉線→舞浜",["maihama"]],
@@ -409,7 +416,7 @@ const DAYS = [
   ["12:00–13:00","🍔 กลางวันเบาๆ","Light lunch","軽い昼食",[]],
   ["13:00–14:00","🎭 พาเหรดกลางวัน","Daytime parade","昼のパレード",[]],
   ["14:00–17:00","🎡 Fantasyland · Tomorrowland · ช้อป World Bazaar","Fantasyland · Tomorrowland · World Bazaar","ファンタジーランド・トゥモローランド・ワールドバザール",[]],
-  ["17:00–18:30","🍽️ <b>Birthday Dinner ที่ Blue Bayou</b>","Birthday dinner at Blue Bayou","ブルーバイユーで誕生日ディナー",["blueBayou"]],
+  ["17:00–18:30","🍽️ <b>Birthday Dinner</b> ร้าน walk-in เช่น Queen of Hearts Banquet Hall<span class='h'>💡 กด Mobile Order ในแอปล่วงหน้า ~1 ชม. ไม่ต้องต่อคิวนาน</span>","Birthday dinner (walk-in, e.g. Queen of Hearts Banquet Hall)","誕生日ディナー（クイーン・オブ・ハートのバンケットホールなど）",["queenHearts"]],
   ["18:45–19:15","✨ Electrical Parade Dreamlights","Electrical Parade Dreamlights","エレクトリカルパレード・ドリームライツ",[]],
   ["19:30–20:30","🎆 การแสดงกลางคืนบนปราสาท","Night show at the castle","お城の夜のショー",[]],
   ["21:00–21:45","🚃 กลับโรงแรม","Back to hotel","ホテルへ戻る",["hotel"]]]},
@@ -455,10 +462,14 @@ const DAYS = [
  food:[["<b>Houtou Fudou</b> โฮโตะ อาหารพื้นเมือง","houtou"],["<b>Onyasai Ueno</b> บุฟเฟ่ต์ชาบู ~¥4,000/คน","onyasai"]]},
 
 {id:"d21",d:21,cls:"snow",lv:2,yen:"¥36,300",
- t:["⛷️ Day Trip: เล่นหิมะ GALA Yuzawa","⛷️ Day trip: snow at GALA Yuzawa","⛷️ 日帰り：ガーラ湯沢で雪遊び"],
+ t:["⛷️ Day Trip: GALA Yuzawa (ถ้าหิมะมา) / สำรอง Karuizawa · Izu","⛷️ Day trip: GALA Yuzawa (if snow) / backup Karuizawa · Izu","⛷️ 日帰り：ガーラ湯沢（積雪次第）／予備：軽井沢・伊豆"],
  chips:[["chip jr","JR Pass วันที่ 2"],["chip warn","Tanigawa 471 / 412"],["chip","🧺 ซักผ้ารอบใหญ่"]],
- stops:["uenoSt","gala","spagala","hotel"],
- boxes:[["tip","❄️ แนะนำ","เล่นหิมะ + เลื่อนหิมะ + กระเช้า + ออนเซ็น · ประกัน Sompo คุ้มครองเฉพาะในลาน"]],
+ stops:["uenoSt","gala","spagala","karuizawa","kzSnow","kzOutlet","atami","jogasaki","hotel"],
+ boxes:[["alert","⚠️ ยังไม่มีหิมะ: ตัดสินใจเย็น 19–20 ธ.ค.","GALA กำหนดเปิดลาน 19 ธ.ค. แต่ขึ้นกับหิมะ · เช็กเว็บ/ไลฟ์แคม GALA ก่อน · ถ้ายังไม่มีหิมะ ยกเลิกที่นั่ง Tanigawa ที่ตู้ JR (ฟรีเพราะใช้ Pass) แล้วไปแผนสำรองด้านล่าง"],
+  ["tip","🅰️ แผนสำรอง 1: Karuizawa (หิมะเทียม + Outlet)","Hokuriku Shinkansen Ueno → Karuizawa ~1 ชม. <b>ใช้ JR Tokyo Wide Pass ได้</b> · ลานสกี Karuizawa Prince ใช้หิมะเทียม เปิดตั้งแต่ปลาย พ.ย. · Outlet ใหญ่ติดสถานี ซื้อรองเท้า/โค้ทได้"],
+  ["tip","🅱️ แผนสำรอง 2: ทะเล Izu (Atami / Jogasaki)","Limited Express Odoriko จาก Tokyo/Ueno → Atami → Izu-Kogen <b>ใช้ Pass ได้รวมสาย Izukyu</b> · ชายฝั่งหินภูเขาไฟ สะพานแขวน Jogasaki · ออนเซ็น Atami"],
+  ["tip","❌ ไม่แนะนำ: Hakuba / Osaka","Hakuba ไกล ต้องต่อรถบัสจาก Nagano และ Pass ไม่ครอบคลุมช่วงหลัง Sakudaira · หิมะต้นฤดูก็ไม่แน่นอน · Osaka เป็นสาย JR Central ไม่อยู่ใน Pass ไป-กลับ ~¥29,000/คน เดินทางรวม ~5 ชม."],
+  ["tip","❄️ ถ้าไป GALA","เล่นหิมะ + เลื่อนหิมะ + กระเช้า + ออนเซ็น · ประกัน Sompo คุ้มครองเฉพาะในลาน"]],
  rows:[
   ["07:00–07:30","🍙 ซื้อ Ekiben ไปกินบนรถไฟ","Buy an ekiben","駅弁を購入",["uenoSt"]],
   ["07:42","🚄 <b>Tanigawa 471</b> Ueno → <b>GALA Yuzawa</b> 9:03<span class='w'>⚠️ ถ้าไม่มีขบวนนี้ ใช้ 403 ออก 8:09</span>","Tanigawa 471: Ueno → GALA Yuzawa 09:03","たにがわ471号 上野→ガーラ湯沢 09:03",["uenoSt"]],
