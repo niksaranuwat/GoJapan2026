@@ -127,6 +127,14 @@
   .ovq{font-size:17px;margin-top:14px;line-height:1.5}
   .ovbtn{display:flex;gap:10px;justify-content:center;margin-top:18px}
   .ovbtn button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 16px;font:inherit;font-weight:700}
+  .wx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 2px;padding:8px 10px;border-radius:12px;background:#eef6ff;border:1px solid #d6e8ff;font-size:13px}
+  .wx .ic{font-size:22px;line-height:1}
+  .wx .tp b{font-size:15px}
+  .wx .rn{color:#1d4ed8;font-weight:600}
+  .wx .sn{color:#0e7490;font-weight:600}
+  .wx .loc{color:#6b7280;font-size:11px;margin-left:auto}
+  .wx.wait{background:#f3f4f6;border-color:#e5e7eb;color:#6b7280}
+  .daynav a i{display:block;font-style:normal;font-size:11px;line-height:1.2;opacity:.9}
 </style>
 </head>
 <body>
@@ -526,6 +534,36 @@ function stopHTML(k,i){ const q=P[k][3];
   <a class="pin" href="${PIN(q)}" target="_blank" rel="noopener">📍</a><a class="go" href="${GO(q)}" target="_blank" rel="noopener">${UI[LANG].go}</a></div>`; }
 const linksHTML = keys => keys.length ? `<span class="ml">${keys.map(k=>`<a href="${GO(P[k][3])}" target="_blank" rel="noopener">🧭 ${pname(k)}</a>`).join('')}</span>` : '';
 
+
+// ---- Weather (Open-Meteo, free, no key) ----
+const WXLOC={tokyo:{lat:35.71,lon:139.78,n:["โตเกียว","Tokyo","東京"]},
+  fuji:{lat:35.50,lon:138.76,n:["ฟูจิ (Kawaguchiko)","Fuji (Kawaguchiko)","富士河口湖"]},
+  gala:{lat:36.95,lon:138.80,n:["GALA Yuzawa","GALA Yuzawa","ガーラ湯沢"]},
+  kzw:{lat:36.34,lon:138.63,n:["Karuizawa","Karuizawa","軽井沢"]}};
+const WXDAY={16:["tokyo"],17:["tokyo"],18:["tokyo"],19:["tokyo"],20:["fuji"],21:["gala","kzw"],22:["tokyo"],23:["tokyo"]};
+let WX=null;
+try{ const c=JSON.parse(localStorage.getItem('tripWX')||'null'); if(c&&c.data) WX=c; }catch(e){}
+function wxIcon(c){ if(c===0)return'☀️'; if(c<=2)return'🌤️'; if(c===3)return'☁️'; if(c<=48)return'🌫️'; if(c<=57)return'🌦️'; if(c<=67)return'🌧️'; if(c<=77)return'🌨️'; if(c<=82)return'🌧️'; if(c<=86)return'🌨️'; return'⛈️'; }
+function wxGet(loc,d){ if(!WX||!WX.data[loc])return null; const D=WX.data[loc], i=D.time.indexOf('2026-12-'+String(d).padStart(2,'0')); if(i<0)return null;
+  return {c:D.weather_code[i],hi:Math.round(D.temperature_2m_max[i]),lo:Math.round(D.temperature_2m_min[i]),p:D.precipitation_probability_max[i],sn:D.snowfall_sum[i]}; }
+function wxHTML(d){ const li=LI[LANG], L={rain:["ฝน","Rain","降水確率"],snow:["หิมะ","Snow","降雪"],wait:["⏳ กำลังโหลดพยากรณ์อากาศ…","⏳ Loading forecast…","⏳ 天気予報を読み込み中…"],upd:["อัปเดต","updated","更新"]};
+  const locs=WXDAY[d]||["tokyo"]; let out='';
+  locs.forEach(k=>{ const w=wxGet(k,d);
+    if(!w){ out+=`<div class="wx wait">${L.wait[li]}</div>`; return; }
+    out+=`<div class="wx"><span class="ic">${wxIcon(w.c)}</span><span class="tp"><b>${w.hi}°</b> / ${w.lo}°C</span><span class="rn">☔ ${L.rain[li]} ${w.p==null?'–':w.p}%</span>${w.sn>0?`<span class="sn">❄️ ${L.snow[li]} ${w.sn} cm</span>`:''}<span class="loc">📍 ${WXLOC[k].n[li]}</span></div>`; });
+  if(WX&&WX.t){ const t=new Date(WX.t+9*3600e3); out+=`<div style="font-size:10px;color:#9ca3af;text-align:right">${L.upd[li]} ${String(t.getUTCHours()).padStart(2,'0')}:${String(t.getUTCMinutes()).padStart(2,'0')} JST · Open-Meteo</div>`; }
+  return out; }
+function wxNav(d){ const w=wxGet((WXDAY[d]||["tokyo"])[0],d); return w?`<i>${wxIcon(w.c)} ${w.hi}°</i>`:''; }
+async function loadWX(){
+  if(WX&&Date.now()-WX.t<30*60e3) return;
+  try{ const data={};
+    await Promise.all(Object.entries(WXLOC).map(async([k,v])=>{
+      const u=`https://api.open-meteo.com/v1/forecast?latitude=${v.lat}&longitude=${v.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&timezone=Asia%2FTokyo&start_date=2026-12-16&end_date=2026-12-23`;
+      const r=await fetch(u); if(!r.ok) throw 0; data[k]=(await r.json()).daily; }));
+    WX={t:Date.now(),data}; try{localStorage.setItem('tripWX',JSON.stringify(WX));}catch(e){}
+    render();
+  }catch(e){}
+}
 function render(){
   const U=UI[LANG]; document.body.className='L-'+LANG; document.documentElement.lang=LANG==='ja'?'ja':LANG;
   document.getElementById('h1').textContent=U.h1;
@@ -549,7 +587,7 @@ function render(){
   const li=LI[LANG];
   DAYS.forEach((x,i)=>{
     const wd=U.w[i];
-    nav.insertAdjacentHTML('beforeend',`<a href="#${x.id}" class="${x.d===todayD?'today':''}"><b>${x.d}</b>${wd}</a>`);
+    nav.insertAdjacentHTML('beforeend',`<a href="#${x.id}" class="${x.d===todayD?'today':''}"><b>${x.d}</b>${wd}${wxNav(x.d)}</a>`);
     const rows=x.rows.map(r=>`<tr><td class="t">${(LANG!=='th'&&/[ก-๙]/.test(r[0]))?(LANG==='ja'?'12/'+(x.d-1)+'夜':'Night before'):r[0]}</td><td>${r[1+li]}${linksHTML(r[4])}</td></tr>`).join('');
     const isTH=LANG==='th';
     const boxes=isTH?(x.boxes||[]).map(b=>`<div class="box ${b[0]}"><h4>${b[1]}</h4>${b[2]}</div>`).join(''):'';
@@ -560,6 +598,7 @@ function render(){
     const dl = LANG==='ja' ? `${i+1}日目 · 12月${x.d}日（${wd}）` : LANG==='en' ? `Day ${i+1} · ${wd}, Dec ${x.d}` : `วันที่ ${i+1} · ${wd} ${x.d} ธ.ค.`;
     tl.insertAdjacentHTML('beforeend',`<section class="day" id="${x.id}"><div class="card ${x.cls} ${isToday?'today':''}">
       <div class="dh"><div><div class="dlabel">${dl}${isToday?' · '+U.today:''}</div><h3>${x.t[li]}</h3></div>${isTH?`<span class="yen">${x.yen}</span>`:''}</div>
+      ${wxHTML(x.d)}
       <div class="chips"><span class="chip ${['','lv1','lv2','lv3'][x.lv]}">${U.lv[x.lv]}</span>${chips}</div>
       <div class="quick"><div class="lbl">${U.stops}</div><div class="stops">${x.stops.map(stopHTML).join('')}</div></div>
       <details class="more" ${isToday?'open':''}><summary>${U.more}</summary>
@@ -579,7 +618,7 @@ function openAsk(k){
 }
 function closeAsk(){ document.getElementById('ov').classList.remove('show'); }
 document.querySelectorAll('.langbar button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
-render();
+render(); loadWX();
 if(todayD){ setTimeout(()=>{const e=document.getElementById('d'+todayD); if(e) e.scrollIntoView();},150); }
 
 </script>
