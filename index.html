@@ -172,7 +172,7 @@
     <tr><td>ประกัน Sompo Standard Plus 2 คน</td><td class="n">฿1,431</td><td><span class="st done">ซื้อแล้ว</span></td></tr>
     <tr><td>JR TOKYO Wide Pass 2 ใบ (eki-net · เริ่มใช้ 20 ธ.ค.)</td><td class="n">~฿6,933</td><td><span class="st done">ซื้อแล้ว</span></td></tr>
     <tr><td>ที่นั่ง Fuji Excursion (20 ธ.ค.)</td><td class="n">รวมใน Pass</td><td><span class="st done">จองแล้ว</span></td></tr>
-    <tr><td>21 ธ.ค. เปลี่ยนเป็น Kamakura + Enoshima: ยกเลิก Tanigawa (ไม่ต้องจองที่นั่งใหม่)</td><td class="n">รวมใน Pass</td><td><span class="st soon">ทำที่ตู้ JR</span></td></tr>
+    <tr><td>21 ธ.ค. วันพัก (ยกเลิก Kamakura เพราะกลับจากฟูจิตี 4)</td><td class="n">—</td><td><span class="st site">พัก</span></td></tr>
     <tr><td>Shibuya Sky · ตัดออก ไปดาดฟ้า Miyashita Park แทน (ฟรี)</td><td class="n">—</td><td><span class="st site">ไม่ไป</span></td></tr>
     <tr><td>Blue Bayou · ไม่ได้จอง ใช้ร้าน walk-in ในสวนแทน</td><td class="n">—</td><td><span class="st site">ไม่จอง</span></td></tr>
     <tr><td>teamLab Borderless (ถ้าไป)</td><td class="n">¥8,400</td><td><span class="st soon">พ.ย.</span></td></tr>
@@ -343,6 +343,9 @@ const P = {
   enoshima:["เกาะ Enoshima","Enoshima Island","江の島","Enoshima Island"],
   seacandle:["Enoshima Sea Candle (ประภาคาร + ไฟ)","Enoshima Sea Candle","江の島シーキャンドル","Enoshima Sea Candle"],
   fujisawa:["สถานี Fujisawa (JR)","JR Fujisawa Station","JR藤沢駅","JR Fujisawa Station"],
+  shabusai:["Shabu-Sai Ueno (ชาบู)","Shabu-Sai Ueno","しゃぶ菜 上野","Shabu Sai Ueno"],
+  ecute:["ecute Ueno (ร้านขนมในสถานี)","ecute Ueno","エキュート上野","ecute Ueno"],
+  bobaUeno:["ชาไข่มุก/เครป แถว Ameyoko","Bubble tea & crepes near Ameyoko","アメ横 タピオカ・クレープ","bubble tea Ameyoko Ueno"],
   onyasai:["Onyasai Ueno (ชาบู)","Onyasai Ueno (shabu-shabu)","温野菜 上野","Onyasai Ueno"],
   uenoSt:["สถานี Ueno (Shinkansen)","JR Ueno Station (Shinkansen)","JR上野駅（新幹線）","JR Ueno Station"],
   gala:["สถานี GALA Yuzawa","GALA Yuzawa Station","ガーラ湯沢駅","GALA Yuzawa Station"],
@@ -486,26 +489,19 @@ const DAYS = [
   ["~20:00","🚃 Yamanote → Ueno · มื้อเย็นชาบูอุ่น ๆ (ข้าม Shinjuku ถ้าเหนื่อย/เปียก)","JR Yamanote → Ueno · hot-pot dinner","山手線で上野へ・しゃぶしゃぶ",["onyasai","hotel"]]],
  food:[["<b>Houtou Fudou</b> โฮโตะ อาหารพื้นเมือง","houtou"],["<b>Onyasai Ueno</b> บุฟเฟ่ต์ชาบู ~¥4,000/คน","onyasai"]]},
 
-{id:"d21",d:21,cls:"snow",lv:2,yen:"¥14,000",
- t:["🌅 Day Trip: Kamakura + Enoshima","🌅 Day trip: Kamakura + Enoshima","🌅 日帰り：鎌倉＋江の島"],
- chips:[["chip jr","JR Pass วันที่ 2"],["chip warn","ยกเลิก Tanigawa"],["chip","🧺 ซักผ้ารอบใหญ่"]],
- stops:["kamakuraSt","komachi","hachimangu","daibutsu","hasedera","kokomae","enoshima","seacandle","fujisawa","hotel"],
- intro:"GALA เลื่อนเปิดไม่มีกำหนด เปลี่ยนเป็น Kamakura + Enoshima · เดินทางแค่ ~1 ชม. ตื่นสายได้ ได้ทั้งวัด พระใหญ่ ทะเล และพระอาทิตย์ตกเห็นฟูจิข้ามทะเล · เก็บแรงไว้ DisneySea พรุ่งนี้",
- boxes:[["alert","🎫 ทำก่อนวันที่ 21 (ที่ตู้ JR ตู้ไหนก็ได้)","<b>ยกเลิกที่นั่ง Tanigawa 471/412</b> ไป GALA (ฟรี เพราะใช้ Pass) · วันนี้ไม่ต้องจองที่นั่งเพิ่ม ใช้รถไฟธรรมดา JR ได้เลย แตะ/สอด JR Pass ที่ประตู"],
-  ["tip","💴 ค่ารถส่วนที่ Pass ไม่ครอบคลุม","รถไฟ <b>Enoden</b> (Kamakura → Hase → Kamakura-Kokomae → Enoshima) และพระใหญ่/วัด จ่ายด้วย <b>Suica</b> หรือเงินสด · Enoden ~¥200–310 ต่อเที่ยว · พระใหญ่ ¥300 · Hase-dera ¥400 · ขากลับจาก Enoshima เดินไป <b>Fujisawa</b> ด้วย Enoden หรือ Odakyu แล้วต่อ JR (ใช้ Pass)"],
-  ["tip","🌊 ถ้าอยากดูทะเลแบบหน้าผา","แผนเดิม Izu (Jogasaki + Atami) ใช้ Pass ได้ทั้งเส้น แต่เดินทาง ~2 ชม. ต่อเที่ยว ต้องจอง Odoriko"]],
+{id:"d21",d:21,cls:"rest",lv:1,yen:"~¥8,000",
+ t:["😴 วันพัก: ชาบู + ขนมหวานแถว Ueno","😴 Rest day: shabu-shabu & sweets in Ueno","😴 休息日：上野でしゃぶしゃぶとスイーツ"],
+ chips:[["chip","ปรับแผน"],["chip","🧺 ซักผ้า + เตรียม DisneySea"]],
+ stops:["hotel","shabusai","bobaUeno","ameyoko","ecute","hotel"],
+ intro:"เมื่อวานรถไฟจากฟูจิดีเลย์เพราะหิมะ ถึงโรงแรมตี 4 · วันนี้พักเต็มที่ ยกเลิก Kamakura · เย็นออกไปกินชาบูกับขนมหวานใกล้โรงแรม แล้วนอนเร็วเพื่อ DisneySea พรุ่งนี้",
+ boxes:[["tip","🎢 เตรียมของสำหรับ DisneySea พรุ่งนี้","ชาร์จแบตมือถือ + พาวเวอร์แบงก์ · เปิดแอป Tokyo Disney Resort ล็อกอินและผูกตั๋วไว้ · เงินสด/บัตร KTC สำหรับ Premier Access · โค้ท ถุงมือ Kairo · ออกโรงแรมราว 07:15 (นั่ง Hibiya → Hatchobori → JR Keiyo → Maihama)"]],
  rows:[
-  ["08:30–09:00","🍙 มื้อเช้า konbini · ออกจากโรงแรม","Breakfast · leave hotel","朝食・出発",[]],
-  ["09:00–10:00","🚃 Ueno → <b>Kamakura</b>: Ueno-Tokyo Line/Yamanote ไป Tokyo แล้วต่อ <b>JR สาย Yokosuka</b> ~1 ชม. (ใช้ Pass)<span class='h'>💡 สาย Yokosuka ชานชาลาใต้ดินที่ Tokyo (B5) · หรือสาย Shonan-Shinjuku ต่อที่ Ofuna</span>","Ueno → Tokyo → JR Yokosuka Line → Kamakura (~1 h)","上野→東京→JR横須賀線→鎌倉（約1時間）",["kamakuraSt"]],
-  ["10:00–11:30","⛩️ ถนน <b>Komachi-dori</b> เดินชิม → ศาลเจ้า <b>Tsurugaoka Hachimangu</b><span class='h'>💡 ขนมนางเงือก Shirasu (ปลาข้าวสาร) ของขึ้นชื่อ</span>","Komachi-dori → Tsurugaoka Hachimangu","小町通り→鶴岡八幡宮",["komachi","hachimangu"]],
-  ["11:30–12:30","🍱 มื้อกลางวัน: <b>Shirasu-don</b> ข้าวหน้าปลาข้าวสาร","Lunch: shirasu-don","昼食：しらす丼",["komachi"]],
-  ["12:45–13:00","🚋 รถไฟ <b>Enoden</b> Kamakura → Hase (จ่าย Suica)","Enoden: Kamakura → Hase","江ノ電 鎌倉→長谷",["daibutsu"]],
-  ["13:00–14:30","🗿 <b>พระใหญ่ Kamakura</b> (Kotoku-in) → วัด <b>Hase-dera</b> ระเบียงวิวทะเล","Great Buddha → Hase-dera (sea view terrace)","鎌倉大仏→長谷寺",["daibutsu","hasedera"]],
-  ["14:40–15:15","🚋 Enoden → <b>Kamakura-Kokomae</b> ถ่ายรูปทางข้ามรถไฟริมทะเล (ฉาก Slam Dunk)<span class='w'>⚠️ ถ่ายบนทางเท้า อย่ายืนบนถนน</span>","Enoden → Kamakura-Kokomae crossing (sea view)","江ノ電で鎌倉高校前へ・海沿いの踏切",["kokomae"]],
-  ["15:20–17:30","🏝️ Enoden → <b>Enoshima</b> เดินข้ามสะพานขึ้นเกาะ · ศาลเจ้า Enoshima · <b>Sea Candle</b> ดูพระอาทิตย์ตก ~16:35 วันฟ้าใสเห็นฟูจิ · ไฟประดับ Shonan no Hoseki ตอนค่ำ","Enoshima: shrine · Sea Candle sunset (Fuji view) · illumination","江の島：江島神社・シーキャンドルで夕日・湘南の宝石",["enoshima","seacandle"]],
-  ["17:45–19:15","🚃 Enoshima → <b>Fujisawa</b> (Enoden/Odakyu) → JR สาย Tokaido/Ueno-Tokyo Line ตรงถึง Ueno (~1 ชม.)","Enoshima → Fujisawa → JR to Ueno","江の島→藤沢→JRで上野へ",["fujisawa","hotel"]],
-  ["19:30–21:30","🍜 มื้อเย็นแถว Ueno · 🧺 ซักผ้ารอบใหญ่ · เตรียมกระเป๋าไป DisneySea","Dinner near Ueno · laundry","上野で夕食・洗濯",["hotel"]]],
- food:[["<b>Shirasu-don</b> ข้าวหน้าปลาข้าวสาร ~¥1,500–2,000","komachi"],["<b>Tako-senbei</b> ข้าวเกรียบปลาหมึกอัดทั้งตัว บน Enoshima ~¥500","enoshima"]]},
+  ["บ่าย","😴 นอนพักให้หาย · ซักผ้า","Rest · laundry","休息・洗濯",["hotel"]],
+  ["17:00–18:30","🍲 มื้อเย็น <b>Shabu-Sai Ueno</b> ชาบูบุฟเฟต์ ผัก/เนื้อ ~¥2,500–3,500/คน<span class='h'>💡 เย็นวันจันทร์คนไม่เยอะ · จ่ายด้วยบัตร KTC เก็บเงินสดไว้</span>","Dinner: Shabu-Sai Ueno (shabu-shabu buffet)","夕食：しゃぶ菜 上野",["shabusai"]],
+  ["18:30–19:30","🧋 ขนมหวาน: ชาไข่มุก · เครป แถว Ameyoko","Sweets: bubble tea & crepes around Ameyoko","スイーツ：アメ横でタピオカ・クレープ",["bobaUeno","ameyoko"]],
+  ["19:30–20:15","🍰 ร้านขนมใน <b>ecute Ueno</b> (ในสถานี JR Ueno) · ซื้อขนมเช้าไว้กินพรุ่งนี้","Sweets at ecute Ueno (inside JR Ueno Station)","エキュート上野でスイーツ・明日の朝食",["ecute"]],
+  ["20:30","🛏️ กลับโรงแรม · แพ็กกระเป๋าบางส่วน · นอนเร็ว","Back to hotel · early night","ホテルへ・早めに就寝",["hotel"]]],
+ food:[["<b>Shabu-Sai</b> ชาบูบุฟเฟต์ผักเยอะ ราคาย่อมเยา","shabusai"],["ชาไข่มุก / เครป แถว Ameyoko · ร้านขนมใน ecute Ueno","bobaUeno"]]},
 
 {id:"d22",d:22,cls:"disney",lv:3,yen:"¥50,400",
  t:["🌊 Tokyo DisneySea","🌊 Tokyo DisneySea","🌊 東京ディズニーシー"],
@@ -558,7 +554,7 @@ const WXLOC={tokyo:{lat:35.71,lon:139.78,n:["โตเกียว","Tokyo","東
   kzw:{lat:36.34,lon:138.63,n:["Karuizawa","Karuizawa","軽井沢"]},
   izu:{lat:34.92,lon:139.12,n:["ทะเล Izu (Izu-Kogen)","Izu coast (Izu-Kogen)","伊豆高原"]},
   kmk:{lat:35.31,lon:139.53,n:["Kamakura · Enoshima","Kamakura · Enoshima","鎌倉・江の島"]}};
-const WXDAY={16:["tokyo"],17:["tokyo"],18:["tokyo"],19:["tokyo"],20:["fuji"],21:["kmk"],22:["tokyo"],23:["tokyo"]};
+const WXDAY={16:["tokyo"],17:["tokyo"],18:["tokyo"],19:["tokyo"],20:["fuji"],21:["tokyo"],22:["tokyo"],23:["tokyo"]};
 let WX=null;
 try{ const c=JSON.parse(localStorage.getItem('tripWX')||'null'); if(c&&c.data) WX=c; }catch(e){}
 function wxIcon(c){ if(c===0)return'☀️'; if(c<=2)return'🌤️'; if(c===3)return'☁️'; if(c<=48)return'🌫️'; if(c<=57)return'🌦️'; if(c<=67)return'🌧️'; if(c<=77)return'🌨️'; if(c<=82)return'🌧️'; if(c<=86)return'🌨️'; return'⛈️'; }
